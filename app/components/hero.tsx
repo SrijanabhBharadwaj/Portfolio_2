@@ -5,14 +5,33 @@ import {
   LinkedInIcon,
   MailIcon,
 } from "@/components/icons";
+import PatternWaves from "@/components/PatternWaves";
 
 const secondaryLink =
   "inline-flex items-center gap-2 rounded-lg border border-line/70 px-3.5 py-2 text-sm text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-line hover:text-foreground";
 
 export function Hero() {
   return (
-    <section id="home" className="scroll-mt-24">
-      <div className="mx-auto max-w-5xl px-6 pb-20 pt-20 sm:pb-28 sm:pt-28">
+    <section
+      id="home"
+      className="relative isolate scroll-mt-24 overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 invert opacity-70 dark:invert-0 dark:opacity-60"
+      >
+        <PatternWaves
+          backgroundColor="#000000"
+          color="#ffffff"
+          cursorSize={50}
+          cursorStrength={0.6}
+          fade="edges"
+          interactive
+          preset="silk"
+        />
+      </div>
+
+      <div className="relative mx-auto max-w-5xl px-6 pb-20 pt-20 sm:pb-28 sm:pt-28">
         <div className="max-w-2xl">
           <div className="animate-fade-up">
             <span className="inline-flex items-center gap-2 rounded-full border border-line/80 bg-surface/60 px-3 py-1 text-xs font-medium text-muted">
