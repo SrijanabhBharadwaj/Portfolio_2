@@ -1,4 +1,5 @@
 import { experience } from "@/data/experience";
+import BorderGlow from "@/components/BorderGlow";
 
 export function Experience() {
   return (
@@ -25,31 +26,35 @@ export function Experience() {
           />
 
           {experience.map((item) => (
-            <li key={item.id} className="group relative pb-8 pl-7 last:pb-0">
+            <li key={item.id} className="group relative pb-5 pl-7 last:pb-0">
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-[7px] h-[7px] w-[7px] rounded-full border border-line bg-background transition-colors duration-300 group-hover:border-accent group-hover:bg-accent"
+                className="absolute left-0 top-7 h-[7px] w-[7px] rounded-full border border-line bg-background transition-colors duration-300 group-hover:border-accent group-hover:bg-accent"
               />
 
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="text-base font-medium tracking-tight text-foreground">
-                  {item.role}{" "}
-                  <span className="text-muted">· {item.company}</span>
-                </h3>
-                <span className="font-mono text-xs text-muted">
-                  {item.period}
-                </span>
-              </div>
+              <BorderGlow intensityScale={0.7}>
+                <div className="p-5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="text-base font-medium tracking-tight text-foreground">
+                      {item.role}{" "}
+                      <span className="text-muted">· {item.company}</span>
+                    </h3>
+                    <span className="font-mono text-xs text-muted">
+                      {item.period}
+                    </span>
+                  </div>
 
-              <p className="mt-1 text-xs text-muted">{item.location}</p>
+                  <p className="mt-1 text-xs text-muted">{item.location}</p>
 
-              <div className="grid grid-rows-[1fr] transition-all duration-300 ease-out sm:grid-rows-[0fr] sm:group-hover:grid-rows-[1fr]">
-                <div className="overflow-hidden">
-                  <p className="pt-2 text-sm leading-relaxed text-muted">
-                    {item.detail}
-                  </p>
+                  <div className="grid grid-rows-[1fr] transition-all duration-300 ease-out sm:grid-rows-[0fr] sm:group-hover:grid-rows-[1fr]">
+                    <div className="overflow-hidden">
+                      <p className="pt-2 text-sm leading-relaxed text-muted">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </BorderGlow>
             </li>
           ))}
         </ol>

@@ -1,12 +1,8 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useEffect, useState } from "react";
 import GooeyNav, { type GooeyNavItem } from "@/components/GooeyNav";
+import { THEME_EVENT, useIsDarkTheme } from "@/lib/theme";
 import {
   CloseIcon,
   GitHubIcon,
@@ -35,30 +31,10 @@ const iconButton =
 const activeLink = "bg-slate-900/[0.04] text-foreground dark:bg-white/[0.06]";
 const inactiveLink = "text-muted hover:text-foreground";
 
-const THEME_EVENT = "portfolio:themechange";
-
-const subscribeTheme = (onChange: () => void) => {
-  window.addEventListener(THEME_EVENT, onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    window.removeEventListener(THEME_EVENT, onChange);
-    window.removeEventListener("storage", onChange);
-  };
-};
-
-const getThemeSnapshot = () =>
-  document.documentElement.classList.contains("dark");
-
-const getServerThemeSnapshot = () => true;
-
 export function Nav() {
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
-  const isDark = useSyncExternalStore(
-    subscribeTheme,
-    getThemeSnapshot,
-    getServerThemeSnapshot
-  );
+  const isDark = useIsDarkTheme();
 
   useEffect(() => {
     const ids = links.map((link) => link.id);
