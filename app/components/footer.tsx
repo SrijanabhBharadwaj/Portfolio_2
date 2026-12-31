@@ -1,81 +1,71 @@
-"use client";
+import { personal } from "@/data/personal";
+import {
+  ArrowUpRightIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+} from "@/components/icons";
 
-import { motion } from "framer-motion";
-import { GitBranch, Link, Send, Mail, Heart, Phone } from "lucide-react";
-import { cn } from "@/lib/utils";
+const secondaryLink =
+  "inline-flex items-center gap-2 rounded-lg border border-line/70 px-3.5 py-2 text-sm text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-line hover:text-foreground";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-white/[0.02]">
-      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col items-center justify-between gap-6 md:flex-row"
-        >
-          <div className="flex items-center gap-2 text-sm text-slate-400">
-            <span className="font-semibold text-white">Srijanabh</span>
-            <span className="text-cyan-300">Bharadwaj</span>
-            <span className="h-4 w-px bg-white/10" />
-            <span>ML Engineer • AI Researcher • Full-Stack Dev</span>
-          </div>
+    <footer id="contact" className="scroll-mt-24 border-t border-line/60">
+      <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
+        <div className="max-w-xl">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted">
+            Contact
+          </p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+            Let&apos;s connect
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            Open to software engineering, ML, and research opportunities. The
+            fastest way to reach me is email.
+          </p>
 
-          <div className="flex items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-2.5">
             <a
-              href="mailto:srijanabh09@gmail.com"
-              aria-label="Email"
-              className="rounded-full border border-white/10 bg-white/5 p-2 text-slate-400 transition-all hover:border-cyan-400/40 hover:text-cyan-300 hover:bg-cyan-400/10"
+              href={`mailto:${personal.email}`}
+              className="inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90"
             >
-              <Mail className="h-5 w-5" />
+              <MailIcon className="h-4 w-4" />
+              {personal.email}
             </a>
             <a
-              href="tel:+919365081319"
-              aria-label="Phone"
-              className="rounded-full border border-white/10 bg-white/5 p-2 text-slate-400 transition-all hover:border-cyan-400/40 hover:text-cyan-300 hover:bg-cyan-400/10"
-            >
-              <Phone className="h-5 w-5" />
-            </a>
-            <a
-              href="https://github.com/SrijanabhBharadwaj"
+              href={personal.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="rounded-full border border-white/10 bg-white/5 p-2 text-slate-400 transition-all hover:border-cyan-400/40 hover:text-cyan-300 hover:bg-cyan-400/10"
+              className={secondaryLink}
             >
-              <GitBranch className="h-5 w-5" />
+              <GitHubIcon className="h-4 w-4" />
+              GitHub
             </a>
             <a
-              href="https://linkedin.com/in/SrijanabhBharadwaj"
+              href={personal.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="rounded-full border border-white/10 bg-white/5 p-2 text-slate-400 transition-all hover:border-cyan-400/40 hover:text-cyan-300 hover:bg-cyan-400/10"
+              className={secondaryLink}
             >
-              <Link className="h-5 w-5" />
-            </a>
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Twitter"
-              className="rounded-full border border-white/10 bg-white/5 p-2 text-slate-400 transition-all hover:border-cyan-400/40 hover:text-cyan-300 hover:bg-cyan-400/10"
-            >
-              <Send className="h-5 w-5" />
+              <LinkedInIcon className="h-4 w-4" />
+              LinkedIn
             </a>
           </div>
+        </div>
 
-          <div className="flex items-center gap-1.5 text-sm text-slate-500">
-            <span>© {currentYear}</span>
-            <span className="h-4 w-px bg-white/10 mx-2" />
-            <span>Built with</span>
-            <Heart className="h-3.5 w-3.5 text-red-400" />
-            <span>using Next.js, Tailwind & Framer Motion</span>
-          </div>
-        </motion.div>
+        <div className="mt-16 flex flex-col justify-between gap-3 border-t border-line/60 pt-6 text-xs text-muted sm:flex-row sm:items-center">
+          <p>© {year} Srijanabh Bharadwaj</p>
+          <a
+            href="#home"
+            className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+          >
+            Back to top
+            <ArrowUpRightIcon className="h-3 w-3 -rotate-45" />
+          </a>
+        </div>
       </div>
     </footer>
   );

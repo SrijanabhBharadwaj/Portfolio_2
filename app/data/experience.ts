@@ -1,73 +1,50 @@
 // data/experience.ts
-// All experience entries displayed in the Experience section
-// Edit this file to add, remove, or modify experience entries
+// Experience entries shown on the portfolio
 
-import type { ExperienceItem } from "@/types/portfolio";
+export type ExperienceItem = {
+  id: string;
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  detail: string;
+};
 
 export const experience: ExperienceItem[] = [
   {
-    id: "littlebox-intern",
-    role: "Software Developer Intern",
+    id: "littlebox",
+    role: "Software Engineer Intern",
     company: "Littlebox India",
-    period: "2026 – Present",
-    type: "engineering",
+    period: "2026 — Present",
     location: "On-site",
+    detail:
+      "Building AI-powered web applications and internal tools, from RAG pipelines to production UIs.",
   },
   {
-    id: "astu-tp-coordinator",
-    role: "Training & Placement Student Coordinator",
-    company: "Assam Science and Technology University (ASTU)",
-    period: "Feb 2026 – Present",
-    type: "leadership",
-    location: "Guwahati, Assam, India",
-  },
-  {
-    id: "iit-bhu-research",
+    id: "iit-bhu",
     role: "Research Academic Intern",
-    company: "Indian Institute of Technology (BHU), Varanasi",
-    period: "Jun 2026 – Sep 2026",
-    type: "research",
+    company: "IIT (BHU), Varanasi",
+    period: "Jun 2026 — Sep 2026",
     location: "Remote",
+    detail:
+      "Researched automated Mallampati classification with EfficientNet-B0, clinical metadata fusion, and Grad-CAM explainability.",
   },
   {
-    id: "bserc-space",
-    role: "Summer Intern (Space Research)",
-    company: "Bharat Space Education Research Centre (BSERC) / Indian Space Lab",
-    period: "May 2026 – Aug 2026",
-    type: "research",
-    location: "India",
-  },
-  {
-    id: "iaeng-member",
-    role: "Member",
-    company: "International Association of Engineers (IAENG)",
-    period: "Jul 2025 – Present",
-    type: "education",
-    location: "Hong Kong SAR (Remote)",
-  },
-  {
-    id: "anukriti-coordinator",
-    role: "Student Coordinator, Arts & Culture",
-    company: "Anukriti ASTU",
-    period: "Nov 2024 – Mar 2026",
-    type: "leadership",
-    location: "Guwahati, Assam, India",
-  },
-  {
-    id: "astu-summer-intern",
+    id: "bserc",
     role: "Summer Intern",
-    company: "Assam Science and Technology University (ASTU)",
-    period: "Jun 2025 – Aug 2025",
-    type: "engineering",
-    location: "Guwahati, Assam, India (Hybrid)",
+    company: "BSERC / Indian Space Lab",
+    period: "May 2026 — Aug 2026",
+    location: "India",
+    detail:
+      "Contributed to space research initiatives and simulation-driven engineering analysis.",
+  },
+  {
+    id: "astu-tp",
+    role: "T&P Coordinator",
+    company: "ASTU",
+    period: "Feb 2026 — Present",
+    location: "Guwahati, Assam",
+    detail:
+      "Coordinating training and placement activities and liaising between students and recruiters.",
   },
 ];
-
-// Type configuration for experience items (used for icons, colors, labels)
-// This replaces the duplicated typeConfig objects in components
-export const experienceTypeConfig = {
-  research: { icon: "FlaskConical", color: "from-violet-400 to-purple-400", label: "Research" },
-  engineering: { icon: "Code", color: "from-cyan-400 to-blue-400", label: "Engineering" },
-  leadership: { icon: "Users", color: "from-emerald-400 to-teal-400", label: "Leadership" },
-  education: { icon: "Building", color: "from-amber-400 to-orange-400", label: "Professional" },
-} as const;

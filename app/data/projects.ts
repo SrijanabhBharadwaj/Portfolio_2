@@ -1,116 +1,51 @@
 // data/projects.ts
-// All projects displayed in the Projects section
-// Edit this file to add, remove, or modify projects
+// Selected projects shown on the portfolio
 
-import type { Project } from "@/types/portfolio";
+export type Project = {
+  id: string;
+  title: string;
+  description: string;
+  note?: string;
+  tech: string[];
+  source?: string;
+  live?: string;
+};
 
 export const projects: Project[] = [
   {
-    id: "virelia-deepfake",
-    title: "Virelia de' Maya – Hybrid ML Deepfake Detection",
+    id: "fetchie",
+    title: "Fetchie (Fetchie_rag)",
+    note: "RAG · Document chat",
     description:
-      "Dual-branch AI architecture combining EfficientNet-B0 and ViT-B/16 to detect high-fidelity synthetic media with 99.50% validation accuracy and 0.998 AUC.",
-    tech: ["PyTorch", "ViT", "EfficientNet-B0", "Flask", "XAI", "MySQL", "JavaScript"],
-    highlights: ["99.50% accuracy", "0.998 AUC", "Grad-CAM heatmaps", "Full-stack Command Center", "GPU telemetry", "Active learning DB"],
-    category: "AI/ML Research",
-    icon: "Brain",
-    color: "from-cyan-400 to-blue-400",
-    github: "https://github.com/SrijanabhBharadwaj",
+      "A retrieval-augmented document-chat system combining ChromaDB vector search with BM25 hybrid retrieval and Gemini for grounded answers.",
+    tech: ["Streamlit", "ChromaDB", "BM25", "Gemini API"],
+    source: "https://github.com/SrijanabhBharadwaj",
   },
   {
     id: "pneumonia-detection",
-    title: "Explainable Pneumonia Detection from Chest X-rays",
+    title: "Explainable Pneumonia Detection",
+    note: "Medical imaging · Explainable AI",
     description:
-      "Medical imaging pipeline comparing baseline CNNs against fine-tuned DenseNet121 with Grad-CAM explainability for transparent clinical interpretation.",
-    tech: ["Deep Learning", "DenseNet121", "Grad-CAM", "Flask", "React"],
-    highlights: ["Medical imaging", "Explainable AI", "Clinical transparency", "Full-stack web app", "Pathology highlighting"],
-    category: "Medical AI",
-    icon: "Search",
-    color: "from-emerald-400 to-teal-400",
-    github: "https://github.com/SrijanabhBharadwaj",
+      "Chest X-ray classification with a fine-tuned DenseNet121 and Grad-CAM heatmaps for transparent, clinically interpretable predictions.",
+    tech: ["DenseNet121", "Grad-CAM", "Flask", "React", "TypeScript"],
+    source: "https://github.com/SrijanabhBharadwaj",
   },
   {
     id: "mallampati-classification",
-    title: "Multimodal Mallampati Classification (IIT BHU Research)",
+    title: "AI-Based Automated Mallampati Classification",
+    note: "IIT (BHU) · Research",
     description:
-      "AI-based automated multimodal Mallampati classification using EfficientNet-B0 embeddings, clinical metadata, and Grad-CAM explainability in Gradio interface.",
-    tech: ["EfficientNet-B0", "Multimodal ML", "Grad-CAM", "Gradio", "Clinical Data"],
-    highlights: ["IIT BHU research internship", "Multimodal fusion", "Explainable interface", "Clinical application", "Co-authored documentation"],
-    category: "Research",
-    icon: "Sparkles",
-    color: "from-violet-400 to-purple-400",
-    github: "https://github.com/SrijanabhBharadwaj",
+      "Multimodal airway assessment combining EfficientNet-B0 image embeddings with a clinical MLP and Grad-CAM explanations, built during research at IIT (BHU).",
+    tech: ["EfficientNet-B0", "Clinical MLP", "Grad-CAM"],
+    source: "https://github.com/SrijanabhBharadwaj",
   },
   {
-    id: "student-archive",
-    title: "Student Archive System with AI Classification",
+    id: "cardiac-monitoring",
+    title: "Multimodal Cardiac Health Monitoring",
+    note: "RIC 2025 · Springer",
     description:
-      "Intelligent archiving system that filters, searches, and organizes student records using AI-based classification algorithms.",
-    tech: ["AI Classification", "Database", "Search", "Filtering"],
-    highlights: ["AI-powered organization", "Smart filtering", "Record management", "Intelligent search"],
-    category: "Full-Stack",
-    icon: "Database",
-    color: "from-orange-400 to-red-400",
-    github: "https://github.com/SrijanabhBharadwaj",
-  },
-  {
-    id: "pid-controller",
-    title: "PID Controller Tuning & Autonomous Navigation",
-    description:
-      "PID controller tuning and autonomous navigation algorithms for stable, self-correcting robotic motion control.",
-    tech: ["Control Systems", "Robotics", "PID Tuning", "Autonomous Navigation"],
-    highlights: ["Self-correcting motion", "Stable control", "Robotics algorithms", "Real-time tuning"],
-    category: "Robotics",
-    icon: "Zap",
-    color: "from-amber-400 to-orange-400",
-    github: "https://github.com/SrijanabhBharadwaj",
-  },
-  {
-    id: "traffic-light",
-    title: "Three-Way Traffic Light Management (Arduino)",
-    description:
-      "Smart traffic light simulation using Arduino Uno with LED signals, 7-segment countdown display, and LCD status messages.",
-    tech: ["Arduino Uno", "Embedded Systems", "LED", "7-Segment", "LCD"],
-    highlights: ["Hardware integration", "Real-time display", "Embedded programming", "Traffic simulation"],
-    category: "Embedded",
-    icon: "Box",
-    color: "from-sky-400 to-blue-400",
-    github: "https://github.com/SrijanabhBharadwaj",
-  },
-  {
-    id: "rocket-fin",
-    title: "Rocket Fin Structural & Aerodynamic Analysis (SimScale)",
-    description:
-      "CFD/FEA simulation of rocket fin analyzing stress distribution and airflow behavior for design optimization.",
-    tech: ["SimScale", "CFD", "FEA", "Aerodynamics", "Structural Analysis"],
-    highlights: ["Stress distribution", "Airflow analysis", "Design optimization", "Simulation-driven"],
-    category: "Engineering",
-    icon: "Wind",
-    color: "from-indigo-400 to-purple-400",
-    github: "https://github.com/SrijanabhBharadwaj",
-  },
-  {
-    id: "desk-organizer",
-    title: "Modular Desk Organizer (SketchUp 3D Design)",
-    description:
-      "Modular desk organizer for programmers designed in SketchUp, set within a realistic virtual workspace environment.",
-    tech: ["SketchUp", "3D Design", "CAD", "Product Design"],
-    highlights: ["Programmer-focused", "Modular design", "Virtual workspace", "3D modeling"],
-    category: "Design",
-    icon: "Box",
-    color: "from-rose-400 to-pink-400",
-    github: "https://github.com/SrijanabhBharadwaj",
-  },
-  {
-    id: "heat-wave",
-    title: "Heat Wave Response & Climate Resilience Research",
-    description:
-      "Studied heat wave response/recovery strategies, identifying future challenges and technology-driven support mechanisms for climate resilience.",
-    tech: ["Research", "Disaster Management", "Climate Tech", "Policy Analysis"],
-    highlights: ["Climate resilience", "Tech-driven support", "Future challenges", "Policy research"],
-    category: "Research",
-    icon: "Cloud",
-    color: "from-slate-400 to-blue-400",
-    github: "https://github.com/SrijanabhBharadwaj",
+      "Multimodal cardiac health monitoring research presented at RIC 2025, IIT Guwahati and published with Springer.",
+    tech: ["Multimodal ML", "Research"],
+    source: "https://github.com/SrijanabhBharadwaj",
   },
 ];

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "@/app/globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,54 +13,45 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Srijanabh Bharadwaj | ML Engineer • AI Researcher • Full-Stack Developer",
+  title: "Sriii — Srijanabh Bharadwaj",
   description:
-    "Portfolio of Srijanabh Bharadwaj — B.Tech CSE (AI & ML) at ASTU, Software Developer Intern at Littlebox India. Specializing in computer vision, explainable AI (Grad-CAM), Vision Transformers, and full-stack intelligent applications. Research intern at IIT BHU, space research at BSERC.",
-  keywords: [
-    "ML Engineer",
-    "AI Researcher",
-    "Computer Vision",
-    "Explainable AI",
-    "Grad-CAM",
-    "Vision Transformers",
-    "Full-Stack Developer",
-    "PyTorch",
-    "TensorFlow",
-    "MERN Stack",
-    "Deepfake Detection",
-    "Medical Imaging AI",
-    "Srijanabh Bharadwaj",
-    "ASTU",
-    "Littlebox India",
-    "IIT BHU",
-    "BSERC",
-    "portfolio",
-  ],
+    "Srijanabh Bharadwaj (Sriii) — B.Tech CSE (AI & ML) student at ASTU, Guwahati and Software Engineer Intern at Littlebox India. Building intelligent RAG systems, computer vision models, and clean full-stack applications.",
   authors: [{ name: "Srijanabh Bharadwaj" }],
   openGraph: {
-    title: "Srijanabh Bharadwaj | ML Engineer • AI Researcher • Full-Stack Developer",
+    title: "Sriii — Srijanabh Bharadwaj",
     description:
-      "B.Tech CSE (AI & ML) at ASTU • Software Developer Intern at Littlebox India • Research Intern at IIT BHU • Space Research at BSERC • Computer Vision & Explainable AI Specialist",
+      "B.Tech CSE (AI & ML) student at ASTU, Guwahati · Software Engineer Intern at Littlebox India.",
     type: "website",
     locale: "en_US",
-    siteName: "Srijanabh Bharadwaj Portfolio",
+    siteName: "Srijanabh Bharadwaj",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Srijanabh Bharadwaj | ML Engineer • AI Researcher • Full-Stack Developer",
+    title: "Sriii — Srijanabh Bharadwaj",
     description:
-      "B.Tech CSE (AI & ML) at ASTU • Software Developer Intern at Littlebox India • Computer Vision • Explainable AI • Full-Stack • Research at IIT BHU & BSERC",
+      "B.Tech CSE (AI & ML) student at ASTU, Guwahati · Software Engineer Intern at Littlebox India.",
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.classList.toggle("dark",t!=="light");}catch(e){document.documentElement.classList.add("dark");}})();`;
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full`}
     >
-      <body className="min-h-full bg-[#0B0F19] text-slate-100">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-full bg-background font-sans text-foreground antialiased">
+        {children}
+      </body>
     </html>
   );
 }

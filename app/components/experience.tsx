@@ -1,90 +1,58 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Briefcase, FlaskConical, Users, Code, Building } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { experience, experienceTypeConfig } from "@/data/experience";
-
-const typeConfig = {
-  research: { icon: FlaskConical, color: "from-violet-400 to-purple-400", label: "Research" },
-  engineering: { icon: Code, color: "from-cyan-400 to-blue-400", label: "Engineering" },
-  leadership: { icon: Users, color: "from-emerald-400 to-teal-400", label: "Leadership" },
-  education: { icon: Building, color: "from-amber-400 to-orange-400", label: "Professional" },
-};
+import { experience } from "@/data/experience";
 
 export function Experience() {
   return (
-    <section id="experience" className="py-20 lg:py-28 px-6">
-      <div className="mx-auto max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="text-sm font-medium text-cyan-300 tracking-[0.1em] uppercase">
-            Experience
-          </span>
-          <h2 className="mt-4 text-3xl md:text-4xl font-semibold tracking-[-0.02em] text-white">
-            Professional
-            <span className="block text-transparent bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text">
-              journey
-            </span>
-          </h2>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="relative"
-        >
-          <div className="absolute left-4 top-0 bottom-0 w-[2px] bg-gradient-to-b from-cyan-400/50 via-blue-400/30 to-violet-400/50" />
-
-          <div className="space-y-8">
-            {experience.map((exp, i) => {
-              const config = typeConfig[exp.type as keyof typeof typeConfig];
-              const Icon = config.icon;
-              return (
-                <motion.div
-                  key={`${exp.role}-${exp.company}-${i}`}
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.15 + i * 0.06 }}
-                  className="relative pl-12"
-                >
-                  <div className="absolute left-0 top-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white/10 bg-[#0B0F19]">
-                    <div className="h-3 w-3 rounded-full bg-gradient-to-br" style={{ background: `linear-gradient(to bottom right, ${config.color.replace("from-", "").replace(" to-", ", ")})` }} />
-                  </div>
-                  <div className="rounded-2xl border border-white/10 bg-white/5 p-5 transition-all hover:border-cyan-400/30 hover:bg-white/10">
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 text-sm">
-                          <span
-                            className="px-2 py-0.5 rounded-full text-xs font-medium text-white"
-                            style={{ background: `linear-gradient(to right, ${config.color.replace("from-", "").replace(" to-", ", ")})` }}
-                          >
-                            {config.label}
-                          </span>
-                          <span className="text-slate-500">{exp.period}</span>
-                        </div>
-                        <h3 className="mt-2 text-lg font-semibold text-white">{exp.role}</h3>
-                        <p className="mt-1 text-cyan-300 font-medium">{exp.company}</p>
-                        <p className="text-sm text-slate-500 flex items-center gap-1">
-                          <span>📍</span>
-                          {exp.location}
-                        </p>
-                      </div>
-                      <Icon className="shrink-0 h-8 w-8 text-slate-500" style={{ opacity: 0.4 }} />
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+    <section id="experience" className="scroll-mt-24 border-t border-line/60">
+      <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
+        <div className="flex items-end justify-between gap-6">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted">
+              Where I&apos;ve worked
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+              Experience
+            </h2>
           </div>
-        </motion.div>
+          <p className="hidden max-w-xs text-sm leading-relaxed text-muted sm:block">
+            Hover a role to see a little more.
+          </p>
+        </div>
+
+        <ol className="relative mt-10">
+          <span
+            aria-hidden="true"
+            className="absolute bottom-3 left-[3px] top-3 w-px bg-line/80"
+          />
+
+          {experience.map((item) => (
+            <li key={item.id} className="group relative pb-8 pl-7 last:pb-0">
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-[7px] h-[7px] w-[7px] rounded-full border border-line bg-background transition-colors duration-300 group-hover:border-accent group-hover:bg-accent"
+              />
+
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-medium tracking-tight text-foreground">
+                  {item.role}{" "}
+                  <span className="text-muted">· {item.company}</span>
+                </h3>
+                <span className="font-mono text-xs text-muted">
+                  {item.period}
+                </span>
+              </div>
+
+              <p className="mt-1 text-xs text-muted">{item.location}</p>
+
+              <div className="grid grid-rows-[1fr] transition-all duration-300 ease-out sm:grid-rows-[0fr] sm:group-hover:grid-rows-[1fr]">
+                <div className="overflow-hidden">
+                  <p className="pt-2 text-sm leading-relaxed text-muted">
+                    {item.detail}
+                  </p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

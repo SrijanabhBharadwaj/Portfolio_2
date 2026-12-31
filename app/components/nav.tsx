@@ -1,152 +1,188 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import Link from "next/link";
-import { Menu, X, GitBranch, Link as LinkIcon } from "lucide-react";
-import { useState, useEffect } from "react";
-import { cn } from "@/lib/utils";
+import { useCallback, useEffect, useState } from "react";
+import {
+  CloseIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MenuIcon,
+  MoonIcon,
+  SunIcon,
+} from "@/components/icons";
 
-const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+const links = [
+  { href: "#home", label: "Home", id: "home" },
+  { href: "#projects", label: "Projects", id: "projects" },
+  { href: "#experience", label: "Experience", id: "experience" },
+  { href: "#stack", label: "Stack", id: "stack" },
+  { href: "#contact", label: "Contact", id: "contact" },
 ];
 
-export function Nav() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const iconButton =
+  "inline-flex h-8 w-8 items-center justify-center rounded-md border border-line/70 text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-line hover:text-foreground";
 
-  const { scrollY } = useScroll();
-  const navOpacity = useTransform(scrollY, [0, 100], [0, 1]);
-  const navBlur = useTransform(scrollY, [0, 100], [0, 20]);
+const activeLink = "bg-slate-900/[0.04] text-foreground dark:bg-white/[0.06]";
+const inactiveLink = "text-muted hover:text-foreground";
+
+export function Nav() {
+  const [active, setActive] = useState("home");
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const ids = links.map((link) => link.id);
+
+    const updateActive = () => {
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (scrollBottom >= docHeight - 8) {
+        setActive(ids[ids.length - 1]);
+        return;
+      }
+
+      const marker = window.scrollY + window.innerHeight * 0.35;
+      let current = ids[0];
+
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) current = id;
+      }
+
+      setActive(current);
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  const toggleTheme = useCallback(() => {
+    const isDark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch {
+      // Storage may be unavailable in private contexts; the toggle still works.
+    }
   }, []);
 
   return (
-    <>
-      <motion.nav
-        className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          isScrolled
-            ? "bg-[#0B0F19]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_40px_rgba(15,23,42,0.5)]"
-            : "bg-transparent"
-        )}
-        style={{ opacity: navOpacity, backdropFilter: `blur(${navBlur}px)` }}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-      >
-        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-          <div className="flex h-16 items-center justify-between">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="flex items-center gap-2"
-            >
-              <span className="text-xl font-semibold tracking-[-0.02em] text-white">
-                Srijanabh
-              </span>
-              <span className="hidden sm:inline-block h-5 w-px bg-gradient-to-b from-cyan-400 to-violet-400" />
-              <span className="text-xs font-medium text-cyan-300 tracking-[0.1em] uppercase">
-                ML Engineer • AI Researcher
-              </span>
-            </motion.div>
-
-            <div className="hidden md:flex md:items-center md:gap-8">
-              {navLinks.map((link, i) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.1 + i * 0.05 }}
-                  className="text-sm font-medium text-slate-300 transition-colors hover:text-cyan-300 relative after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-0 after:bg-gradient-to-r after:from-cyan-400 after:to-violet-400 after:transition-all hover:after:w-full"
-                >
-                  {link.label}
-                </motion.a>
-              ))}
-            </div>
-
-            <div className="hidden md:flex md:items-center md:gap-3">
-              <a
-                href="https://github.com/SrijanabhBharadwaj"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="rounded-full border border-white/10 bg-white/5 p-2 text-slate-300 transition-all hover:border-cyan-400/40 hover:text-cyan-300 hover:bg-cyan-400/10"
-              >
-                <GitBranch className="h-5 w-5" />
-              </a>
-              <a
-                href="https://linkedin.com/in/SrijanabhBharadwaj"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="rounded-full border border-white/10 bg-white/5 p-2 text-slate-300 transition-all hover:border-cyan-400/40 hover:text-cyan-300 hover:bg-cyan-400/10"
-              >
-                <LinkIcon className="h-5 w-5" />
-              </a>
-            </div>
-
-            <button
-              className="md:hidden rounded-lg border border-white/10 bg-white/5 p-2 text-slate-200 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isMobileMenuOpen}
-            >
-              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-          </div>
-        </div>
-
-        <motion.div
-          className="md:hidden overflow-hidden bg-[#0B0F19]/95 backdrop-blur-xl border-t border-white/10"
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: isMobileMenuOpen ? "auto" : 0, opacity: isMobileMenuOpen ? 1 : 0 }}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
+    <header className="sticky top-0 z-50 border-b border-line/50 bg-background/70 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-6">
+        <a
+          href="#home"
+          aria-label="Sriii — home"
+          className="inline-flex items-baseline text-lg font-semibold tracking-tight transition-opacity hover:opacity-80"
         >
-          <div className="px-6 py-4 space-y-3">
-            {navLinks.map((link) => (
+          Sriii<span className="text-accent">.</span>
+        </a>
+
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          {links.map((link) => {
+            const isActive = active === link.id;
+            return (
               <a
                 key={link.href}
                 href={link.href}
-                className="block text-lg font-medium text-slate-200 transition-colors hover:text-cyan-300"
-                onClick={() => setIsMobileMenuOpen(false)}
+                aria-current={isActive ? "location" : undefined}
+                className={`rounded-md px-3 py-1.5 text-sm transition-colors duration-200 ${
+                  isActive ? activeLink : inactiveLink
+                }`}
               >
                 {link.label}
               </a>
-            ))}
-            <div className="pt-4 flex gap-4">
-              <a
-                href="https://github.com/SrijanabhBharadwaj"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-white/10 bg-white/5 p-2.5 text-slate-300 transition-all hover:border-cyan-400/40 hover:text-cyan-300"
-              >
-                <GitBranch className="h-5 w-5" />
-              </a>
-              <a
-                href="https://linkedin.com/in/SrijanabhBharadwaj"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-white/10 bg-white/5 p-2.5 text-slate-300 transition-all hover:border-cyan-400/40 hover:text-cyan-300"
-              >
-                <LinkIcon className="h-5 w-5" />
-              </a>
-            </div>
-          </div>
-        </motion.div>
-      </motion.nav>
+            );
+          })}
+        </nav>
 
-      <div className="h-16" aria-hidden="true" />
-    </>
+        <div className="flex items-center gap-2">
+          <a
+            href="https://github.com/SrijanabhBharadwaj"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className={iconButton}
+          >
+            <GitHubIcon className="h-4 w-4" />
+          </a>
+          <a
+            href="https://linkedin.com/in/SrijanabhBharadwaj"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className={iconButton}
+          >
+            <LinkedInIcon className="h-4 w-4" />
+          </a>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className={iconButton}
+          >
+            <SunIcon className="hidden h-4 w-4 dark:block" />
+            <MoonIcon className="h-4 w-4 dark:hidden" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className={`${iconButton} md:hidden`}
+          >
+            {open ? (
+              <CloseIcon className="h-4 w-4" />
+            ) : (
+              <MenuIcon className="h-4 w-4" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div
+          id="mobile-menu"
+          className="border-t border-line/60 bg-background/95 backdrop-blur-md md:hidden"
+        >
+          <nav
+            className="mx-auto flex max-w-5xl flex-col px-3 py-2"
+            aria-label="Mobile"
+          >
+            {links.map((link) => {
+              const isActive = active === link.id;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`rounded-md px-3 py-2.5 text-sm transition-colors ${
+                    isActive ? activeLink : inactiveLink
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+        </div>
+      )}
+    </header>
   );
 }
