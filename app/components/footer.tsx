@@ -17,7 +17,7 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:gap-12">
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-4">
-              <p className="text-[14px] leading-[1.4] font-semibold uppercase tracking-[0.14em] text-ink/80">
+              <p className="text-[14px] leading-[1.4] font-semibold uppercase tracking-[0.14em] text-ink-muted">
                 Contact
               </p>
               <h2 className="font-display text-[40px] md:text-[72px] leading-[1.05] font-semibold tracking-[-0.02em]">
@@ -25,7 +25,7 @@ export function Footer() {
               </h2>
             </div>
 
-            <p className="max-w-md text-[18px] leading-[1.6] text-ink/85">
+            <p className="max-w-md text-[18px] leading-[1.6] text-ink-muted">
               Open to software engineering, ML, and research opportunities. The
               fastest way to reach me is email.
             </p>
@@ -63,12 +63,12 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-structure pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="text-[14px] leading-[1.4] text-ink/80">
+          <p className="text-[14px] leading-[1.4] text-ink-muted">
             © {year} Srijanabh Bharadwaj
           </p>
           <a
             href="#home"
-            className="inline-flex items-center gap-2 text-[14px] leading-[1.4] font-medium text-ink/80 transition-colors duration-200 hover:text-ink"
+            className="inline-flex items-center gap-2 text-[14px] leading-[1.4] font-medium text-ink-muted transition-colors duration-200 hover:text-ink"
           >
             Back to top
             <ArrowUpRightIcon className="h-4 w-4 -rotate-45" />

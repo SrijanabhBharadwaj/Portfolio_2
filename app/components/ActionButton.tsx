@@ -10,7 +10,6 @@ import {
 } from "react";
 import { CheckIcon } from "@/components/icons";
 import { copyToClipboard } from "@/lib/clipboard";
-import { cn } from "@/lib/utils";
 
 type ActionButtonProps = {
   children: ReactNode;
@@ -20,12 +19,8 @@ type ActionButtonProps = {
   copyText?: string;
   successLabel?: string;
   success?: boolean;
-  onClick?: (event: MouseEvent<HTMLElement>) => void;
   type?: "button" | "submit";
-  className?: string;
   icon?: ReactNode;
-  disabled?: boolean;
-  ariaLabel?: string;
 };
 
 export default function ActionButton({
@@ -36,12 +31,8 @@ export default function ActionButton({
   copyText,
   successLabel,
   success,
-  onClick,
   type = "button",
-  className,
   icon,
-  disabled = false,
-  ariaLabel,
 }: ActionButtonProps) {
   const [internalSuccess, setInternalSuccess] = useState(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -70,20 +61,17 @@ export default function ActionButton({
       return;
     }
 
-    onClick?.(event);
-    if (event.defaultPrevented) return;
     if (success === undefined) showSuccess();
   };
 
-  const classes = cn(
-    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-[14px] leading-[1.4] font-semibold transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50",
+  const classes = [
+    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-[14px] leading-[1.4] font-semibold transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97]",
     isSuccess
       ? "bg-ink text-canvas hover:bg-ink"
       : variant === "primary"
-        ? "bg-action text-canvas hover:bg-action/90 active:bg-action/80"
+        ? "bg-action text-canvas hover:bg-[#617B5E] active:bg-[#617B5E]"
         : "border border-structure bg-transparent text-ink hover:bg-ink/10",
-    className
-  );
+  ].join(" ");
 
   const content = (
     <>
@@ -102,7 +90,6 @@ export default function ActionButton({
         href={href}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
-        aria-label={ariaLabel}
         className={classes}
         onClick={handleClick}
       >
@@ -112,13 +99,7 @@ export default function ActionButton({
   }
 
   return (
-    <button
-      type={type}
-      disabled={disabled}
-      aria-label={ariaLabel}
-      className={classes}
-      onClick={handleClick}
-    >
+    <button type={type} className={classes} onClick={handleClick}>
       {content}
     </button>
   );

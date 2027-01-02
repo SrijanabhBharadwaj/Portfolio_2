@@ -29,12 +29,12 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       className="flex flex-col gap-4 rounded-2xl border border-structure bg-surface p-6"
     >
-      <p className="text-[14px] leading-[1.4] font-semibold uppercase tracking-[0.14em] text-ink/70">
+      <p className="text-[14px] leading-[1.4] font-semibold uppercase tracking-[0.14em] text-ink-muted">
         Send a note
       </p>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="flex flex-col gap-2 text-[14px] leading-[1.4] font-medium text-ink/80">
+        <label className="flex flex-col gap-2 text-[14px] leading-[1.4] font-medium text-ink-muted">
           Name
           <input
             type="text"
@@ -42,10 +42,10 @@ export function ContactForm() {
             required
             autoComplete="name"
             placeholder="Your name"
-            className="w-full rounded-lg border border-structure bg-transparent px-4 py-2 text-[18px] leading-[1.6] text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none"
+            className="w-full rounded-lg border border-structure bg-transparent px-4 py-2 text-[18px] leading-[1.6] text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
           />
         </label>
-        <label className="flex flex-col gap-2 text-[14px] leading-[1.4] font-medium text-ink/80">
+        <label className="flex flex-col gap-2 text-[14px] leading-[1.4] font-medium text-ink-muted">
           Email
           <input
             type="email"
@@ -53,19 +53,19 @@ export function ContactForm() {
             required
             autoComplete="email"
             placeholder="you@example.com"
-            className="w-full rounded-lg border border-structure bg-transparent px-4 py-2 text-[18px] leading-[1.6] text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none"
+            className="w-full rounded-lg border border-structure bg-transparent px-4 py-2 text-[18px] leading-[1.6] text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
           />
         </label>
       </div>
 
-      <label className="flex flex-col gap-2 text-[14px] leading-[1.4] font-medium text-ink/80">
+      <label className="flex flex-col gap-2 text-[14px] leading-[1.4] font-medium text-ink-muted">
         Message
         <textarea
           name="message"
           required
           rows={4}
           placeholder="Tell me a little about the role or project."
-          className="w-full resize-none rounded-lg border border-structure bg-transparent p-4 text-[18px] leading-[1.6] text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none"
+          className="w-full resize-none rounded-lg border border-structure bg-transparent p-4 text-[18px] leading-[1.6] text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
         />
       </label>
 

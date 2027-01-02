@@ -124,7 +124,7 @@ export function HeroPhotoStack() {
 
       <p
         aria-live="polite"
-        className="text-[14px] leading-[1.4] font-medium text-ink/80"
+        className="text-[14px] leading-[1.4] font-medium text-ink-muted"
       >
         {activeIndex + 1} / {HERO_PHOTOS.length}
       </p>

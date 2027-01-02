@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #070B12;
-  --color-surface: #0D141F;
-  --color-ink: #E6EEF2;
-  --color-structure: #3B6E78;
-  --color-action: #C87D14;
+  --color-canvas: #E5E8CE;
+  --color-surface: #EEF0DC;
+  --color-ink: #3E2C1C;
+  --color-ink-muted: #6B533E;
+  --color-structure: #789575;
+  --color-action: #789575;
 }
 
 @theme inline {
@@ -16,7 +17,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
     background-color: var(--color-canvas);
   }
 

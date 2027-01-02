@@ -17,8 +17,8 @@ export function Hero() {
       >
         <PatternWaves
           preset="silk"
-          color="#cbd5e1"
-          backgroundColor="#070B12"
+          color="#789575"
+          backgroundColor="#E5E8CE"
           fade="edges"
           interactive
           cursorSize={50}
@@ -28,7 +28,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto grid max-w-5xl gap-8 px-6 py-12 md:grid-cols-[1fr_0.9fr] md:items-center md:gap-12 md:py-16">
         <div className="flex flex-col gap-6">
-          <p className="text-[14px] leading-[1.4] font-semibold uppercase tracking-[0.14em] text-ink/80">
+          <p className="text-[14px] leading-[1.4] font-semibold uppercase tracking-[0.14em] text-ink-muted">
             Srijanabh Bharadwaj · AI &amp; ML · Web
           </p>
 
@@ -36,13 +36,13 @@ export function Hero() {
             {heroProfile.greeting}
           </h1>
 
-          <p className="max-w-xl text-[18px] leading-[1.6] text-ink/85">
+          <p className="max-w-xl text-[18px] leading-[1.6] text-ink-muted">
             {heroProfile.roleLine}
-            <span className="px-2 text-ink/45">·</span>
+            <span className="px-2 text-ink-muted">·</span>
             {heroProfile.roleDetail}
           </p>
 
-          <p className="max-w-xl text-[18px] leading-[1.6] text-ink/80">
+          <p className="max-w-xl text-[18px] leading-[1.6] text-ink-muted">
             {heroProfile.summary}
           </p>
 

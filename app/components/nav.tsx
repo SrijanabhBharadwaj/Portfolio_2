@@ -61,7 +61,9 @@ export function Nav() {
             items={NAV_ITEMS}
             activeIndex={activeIndex}
             onChange={handleNavigate}
-            theme="dark"
+            theme="light"
+            color="#789575"
+            activeTextColor="#E5E8CE"
             size="md"
           />
         </div>
@@ -99,7 +101,7 @@ export function Nav() {
                 aria-current={
                   link.href.slice(1) === activeId ? "page" : undefined
                 }
-                className="rounded-lg px-2 py-2 text-[14px] leading-[1.4] font-medium text-ink/80 transition-colors duration-200 hover:bg-ink/10 hover:text-ink"
+                className="rounded-lg px-2 py-2 text-[14px] leading-[1.4] font-medium text-ink-muted transition-colors duration-200 hover:bg-ink/10 hover:text-ink"
               >
                 {link.label}
               </a>
