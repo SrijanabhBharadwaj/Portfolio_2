@@ -1,44 +1,54 @@
 .gooey-nav {
-  --gn-pad: 6px;
-  --gn-gap: 4px;
+  --gn-pad: 8px;
+  --gn-gap: 8px;
   --gn-font: 14px;
   --gn-x: 16px;
-  --gn-y: 9px;
+  --gn-y: 8px;
   position: relative;
   display: inline-flex;
   max-width: 100%;
+  overflow-x: clip;
   font-size: var(--gn-font);
-  line-height: 1.2;
+  line-height: 1.4;
 }
 
 .gooey-nav--sm {
-  --gn-pad: 5px;
-  --gn-gap: 2px;
-  --gn-font: 13px;
-  --gn-x: 13px;
-  --gn-y: 7px;
+  --gn-pad: 8px;
+  --gn-gap: 8px;
+  --gn-font: 14px;
+  --gn-x: 16px;
+  --gn-y: 8px;
+}
+
+.gooey-nav--md {
+  --gn-pad: 8px;
+  --gn-gap: 8px;
+  --gn-font: 14px;
+  --gn-x: 16px;
+  --gn-y: 8px;
 }
 
 .gooey-nav--lg {
-  --gn-pad: 7px;
-  --gn-gap: 6px;
-  --gn-font: 16px;
-  --gn-x: 20px;
-  --gn-y: 11px;
+  --gn-pad: 8px;
+  --gn-gap: 8px;
+  --gn-font: 18px;
+  --gn-x: 24px;
+  --gn-y: 8px;
 }
 
 .gooey-nav--framed {
   padding: var(--gn-pad);
-  border-radius: 999px;
+  border-radius: 32px;
   background: var(--gn-frame);
   box-shadow: var(--gn-frame-shadow);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
 }
 
 .gooey-nav__stage {
   position: relative;
   max-width: 100%;
+  min-width: 0;
 }
 
 .gooey-nav__canvas {
@@ -53,7 +63,7 @@
   top: 0;
   left: 0;
   display: none;
-  border-radius: 999px;
+  border-radius: 32px;
   background: var(--gn-pill);
   pointer-events: none;
 }
@@ -87,7 +97,7 @@
   gap: 8px;
   padding: var(--gn-y) var(--gn-x);
   border: none;
-  border-radius: 999px;
+  border-radius: 32px;
   background: none;
   color: var(--gn-muted);
   font: inherit;
@@ -118,8 +128,8 @@
 }
 
 .gooey-nav__icon svg {
-  width: 1.15em;
-  height: 1.15em;
+  width: 1em;
+  height: 1em;
 }
 
 .gooey-nav__rim {

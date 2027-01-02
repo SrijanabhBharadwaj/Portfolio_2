@@ -2,31 +2,36 @@ import { stackGroups } from "@/data/skills";
 
 export function Stack() {
   return (
-    <section id="stack" className="scroll-mt-24 border-t border-line/60">
-      <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted">
-            Toolbox
+    <section id="stack" className="scroll-mt-16 border-t border-structure">
+      <div className="mx-auto max-w-5xl px-6 py-12 md:py-16">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-8">
+          <div className="flex flex-col gap-4">
+            <p className="text-[14px] leading-[1.4] font-semibold uppercase tracking-[0.14em] text-ink/80">
+              Toolbox
+            </p>
+            <h2 className="font-display text-[40px] md:text-[72px] leading-[1.05] font-semibold tracking-[-0.02em]">
+              Stack
+            </h2>
+          </div>
+          <p className="max-w-md text-[18px] leading-[1.6] text-ink/80">
+            The languages, models, and tools I reach for when building.
           </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Stack
-          </h2>
         </div>
 
-        <div className="mt-10 space-y-7">
+        <div className="mt-8 flex flex-col gap-6">
           {stackGroups.map((group) => (
             <div
               key={group.label}
-              className="grid gap-3 sm:grid-cols-[140px_1fr] sm:items-start"
+              className="grid gap-4 border-t border-structure pt-6 md:grid-cols-[160px_1fr] md:items-start"
             >
-              <h3 className="pt-1.5 text-xs font-medium uppercase tracking-[0.16em] text-muted">
+              <h3 className="text-[14px] leading-[1.4] font-semibold uppercase tracking-[0.08em] text-ink/80">
                 {group.label}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-lg border border-line/70 bg-surface/40 px-3 py-1.5 text-sm text-foreground/90 transition-all duration-200 hover:scale-[1.04] hover:border-line hover:bg-surface hover:text-foreground"
+                    className="rounded-lg border border-structure px-2 py-2 text-[14px] leading-[1.4] text-ink/80 transition-colors duration-200 hover:bg-ink/10 hover:text-ink"
                   >
                     {item}
                   </span>

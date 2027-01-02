@@ -1,17 +1,17 @@
 // data/projects.ts
-// Selected projects shown on the portfolio
+// Selected engineering projects shown on the portfolio
 
 export type Project = {
-  id: string;
-  title: string;
-  description: string;
-  note?: string;
-  tech: string[];
-  source?: string;
-  live?: string;
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+  readonly note?: string;
+  readonly tech: readonly string[];
+  readonly source?: string;
+  readonly live?: string;
 };
 
-export const projects: Project[] = [
+export const projects: readonly Project[] = [
   {
     id: "fetchie",
     title: "Fetchie (Fetchie_rag)",
@@ -37,15 +37,6 @@ export const projects: Project[] = [
     description:
       "Multimodal airway assessment combining EfficientNet-B0 image embeddings with a clinical MLP and Grad-CAM explanations, built during research at IIT (BHU).",
     tech: ["EfficientNet-B0", "Clinical MLP", "Grad-CAM"],
-    source: "https://github.com/SrijanabhBharadwaj",
-  },
-  {
-    id: "cardiac-monitoring",
-    title: "Multimodal Cardiac Health Monitoring",
-    note: "RIC 2025 · Springer",
-    description:
-      "Multimodal cardiac health monitoring research presented at RIC 2025, IIT Guwahati and published with Springer.",
-    tech: ["Multimodal ML", "Research"],
     source: "https://github.com/SrijanabhBharadwaj",
   },
 ];

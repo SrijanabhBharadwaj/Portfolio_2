@@ -105,12 +105,12 @@ interface Pipeline {
 
 const THEMES: Record<Palette, Record<string, string>> = {
   dark: {
-    '--gn-frame': 'rgba(38, 35, 46, 0.66)',
-    '--gn-frame-edge': 'rgba(255, 255, 255, 0.08)',
-    '--gn-frame-highlight': 'rgba(255, 255, 255, 0.07)',
+    '--gn-frame': 'rgba(13, 20, 31, 0.78)',
+    '--gn-frame-edge': 'rgba(59, 110, 120, 0.35)',
+    '--gn-frame-highlight': 'rgba(230, 238, 242, 0.08)',
     '--gn-frame-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
-    '--gn-ink': '#f4f4f5',
-    '--gn-muted': 'rgba(244, 244, 245, 0.62)'
+    '--gn-ink': '#E6EEF2',
+    '--gn-muted': 'rgba(230, 238, 242, 0.64)'
   },
   light: {
     '--gn-frame': 'rgba(240, 240, 243, 0.8)',
@@ -123,7 +123,7 @@ const THEMES: Record<Palette, Record<string, string>> = {
 };
 
 const PILLS: Record<Palette, { color: string; hover: string; shadow: number }> = {
-  dark: { color: '#f4f4f5', hover: 'rgba(255, 255, 255, 0.08)', shadow: 0.4 },
+  dark: { color: '#E6EEF2', hover: 'rgba(230, 238, 242, 0.08)', shadow: 0.4 },
   light: { color: '#27272a', hover: 'rgba(24, 24, 27, 0.06)', shadow: 0.2 }
 };
 
@@ -240,7 +240,8 @@ const parse = (value: string): Rgba => {
   return [1, 1, 1, 1];
 };
 
-const contrastInk = (rgb: Rgba) => (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 0.55 ? '#18161d' : '#ffffff');
+const contrastInk = (rgb: Rgba) =>
+  0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 0.55 ? '#070B12' : '#E6EEF2';
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
@@ -260,10 +261,19 @@ const pillPath = (x: number, y: number, w: number, h: number) => {
   return `M${x + r},${y}H${x + w - r}A${r},${r} 0 0 1 ${x + w},${y + r}V${y + h - r}A${r},${r} 0 0 1 ${x + w - r},${y + h}H${x + r}A${r},${r} 0 0 1 ${x},${y + h - r}V${y + r}A${r},${r} 0 0 1 ${x + r},${y}Z`;
 };
 
-const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
-  const shader = gl.createShader(type) as WebGLShader;
+const compile = (
+  gl: WebGL2RenderingContext,
+  type: number,
+  source: string
+): WebGLShader | null => {
+  const shader = gl.createShader(type);
+  if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    gl.deleteShader(shader);
+    return null;
+  }
   return shader;
 };
 
@@ -283,16 +293,34 @@ const UNIFORMS = [
 ];
 
 const build = (gl: WebGL2RenderingContext): Pipeline | null => {
-  const program = gl.createProgram() as WebGLProgram;
-  gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
-  gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT));
+  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
+  const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
+  if (!vertex || !fragment) {
+    if (vertex) gl.deleteShader(vertex);
+    if (fragment) gl.deleteShader(fragment);
+    return null;
+  }
+  const program = gl.createProgram();
+  if (!program) {
+    gl.deleteShader(vertex);
+    gl.deleteShader(fragment);
+    return null;
+  }
+  gl.attachShader(program, vertex);
+  gl.attachShader(program, fragment);
   gl.linkProgram(program);
+  gl.deleteShader(vertex);
+  gl.deleteShader(fragment);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     gl.deleteProgram(program);
     return null;
   }
+  const buffer = gl.createBuffer();
+  if (!buffer) {
+    gl.deleteProgram(program);
+    return null;
+  }
   const uniforms = Object.fromEntries(UNIFORMS.map(name => [name, gl.getUniformLocation(program, name)]));
-  const buffer = gl.createBuffer() as WebGLBuffer;
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   return { program, uniforms, buffer, position: gl.getAttribLocation(program, 'aPosition') };
@@ -835,6 +863,7 @@ const GooeyNav = ({
       list.removeEventListener('pointerover', onOver);
       list.removeEventListener('pointerleave', onLeave);
       if (gl && pipeline) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, null);
         gl.deleteBuffer(pipeline.buffer);
         gl.deleteProgram(pipeline.program);
       }
@@ -871,7 +900,15 @@ const GooeyNav = ({
         className: 'gooey-nav__link',
         'aria-current': index === current ? ('page' as const) : undefined,
         onClick: (event: MouseEvent) => {
-          if (!item.href || item.href === '#') event.preventDefault();
+          if (!item.href || item.href === '#') {
+            event.preventDefault();
+          } else if (
+            item.href.startsWith('#') &&
+            onChange &&
+            index !== current
+          ) {
+            event.preventDefault();
+          }
           select(index);
         }
       };

@@ -2,74 +2,21 @@
 
 import { useCallback, useEffect, useState } from "react";
 import GooeyNav, { type GooeyNavItem } from "@/components/GooeyNav";
-import { THEME_EVENT, useIsDarkTheme } from "@/lib/theme";
-import {
-  CloseIcon,
-  GitHubIcon,
-  LinkedInIcon,
-  MenuIcon,
-  MoonIcon,
-  SunIcon,
-} from "@/components/icons";
+import { CloseIcon, MenuIcon } from "@/components/icons";
+import { NAV_LINKS } from "@/data/navigation";
+import { useScrollSpy } from "@/lib/useScrollSpy";
 
-const links = [
-  { href: "#home", label: "Home", id: "home" },
-  { href: "#projects", label: "Projects", id: "projects" },
-  { href: "#experience", label: "Experience", id: "experience" },
-  { href: "#stack", label: "Stack", id: "stack" },
-  { href: "#contact", label: "Contact", id: "contact" },
-] as const;
+const NAV_IDS = NAV_LINKS.map((link) => link.href.slice(1));
 
-const gooeyItems: GooeyNavItem[] = links.map(({ label, href }) => ({
-  label,
-  href,
+const NAV_ITEMS: GooeyNavItem[] = NAV_LINKS.map((link) => ({
+  label: link.label,
+  href: link.href,
 }));
 
-const iconButton =
-  "inline-flex h-8 w-8 items-center justify-center rounded-md border border-line/70 text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-line hover:text-foreground";
-
-const activeLink = "bg-slate-900/[0.04] text-foreground dark:bg-white/[0.06]";
-const inactiveLink = "text-muted hover:text-foreground";
-
 export function Nav() {
-  const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
-  const isDark = useIsDarkTheme();
-
-  useEffect(() => {
-    const ids = links.map((link) => link.id);
-
-    const updateActive = () => {
-      const scrollBottom = window.scrollY + window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
-
-      if (scrollBottom >= docHeight - 8) {
-        setActive(ids[ids.length - 1]);
-        return;
-      }
-
-      const marker = window.scrollY + window.innerHeight * 0.35;
-      let current = ids[0];
-
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        if (top <= marker) current = id;
-      }
-
-      setActive(current);
-    };
-
-    updateActive();
-    window.addEventListener("scroll", updateActive, { passive: true });
-    window.addEventListener("resize", updateActive);
-
-    return () => {
-      window.removeEventListener("scroll", updateActive);
-      window.removeEventListener("resize", updateActive);
-    };
-  }, []);
+  const activeId = useScrollSpy(NAV_IDS);
+  const activeIndex = Math.max(0, NAV_IDS.indexOf(activeId));
 
   useEffect(() => {
     if (!open) return;
@@ -80,127 +27,83 @@ export function Nav() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const toggleTheme = useCallback(() => {
-    const next = document.documentElement.classList.toggle("dark");
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {
-      // Storage may be unavailable in private contexts; the toggle still works.
-    }
-    window.dispatchEvent(new Event(THEME_EVENT));
-  }, []);
-
-  const handleNavChange = useCallback((index: number) => {
-    const link = links[index];
+  const handleNavigate = useCallback((index: number) => {
+    const link = NAV_LINKS[index];
     if (!link) return;
-    const el = document.getElementById(link.id);
-    if (!el) return;
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, []);
 
-  const activeIndex = Math.max(
-    0,
-    links.findIndex((link) => link.id === active)
-  );
+    const target = document.getElementById(link.href.slice(1));
+    if (!target) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    target.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+    window.history.replaceState(null, "", link.href);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/50 bg-background/70 backdrop-blur-md">
+    <header className="glass-header sticky top-0 z-50 border-b border-structure">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-6">
         <a
           href="#home"
-          aria-label="Sriii — home"
-          className="inline-flex items-baseline text-lg font-semibold tracking-tight transition-opacity hover:opacity-80"
+          aria-label="Sriii - home"
+          className="shrink-0 font-display text-[18px] leading-[1.6] font-semibold tracking-tight transition-opacity duration-200 hover:opacity-75"
         >
-          Sriii<span className="text-accent">.</span>
+          Sriii<span className="text-structure">.</span>
         </a>
 
-        <div className="hidden md:flex md:items-center">
+        <div className="hidden items-center md:flex">
           <GooeyNav
-            items={gooeyItems}
+            items={NAV_ITEMS}
             activeIndex={activeIndex}
-            onChange={handleNavChange}
-            theme={isDark ? "dark" : "light"}
-            size="sm"
-            frame={true}
-            particleCount={12}
-            spread={40}
-            animationTime={500}
-            gooeyness={0.45}
-            wobble={0.35}
-            hoverEffect={true}
+            onChange={handleNavigate}
+            theme="dark"
+            size="md"
           />
         </div>
 
-        <div className="flex items-center gap-2">
-          <a
-            href="https://github.com/SrijanabhBharadwaj"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className={iconButton}
-          >
-            <GitHubIcon className="h-4 w-4" />
-          </a>
-          <a
-            href="https://linkedin.com/in/SrijanabhBharadwaj"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className={iconButton}
-          >
-            <LinkedInIcon className="h-4 w-4" />
-          </a>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className={iconButton}
-          >
-            <SunIcon className="hidden h-4 w-4 dark:block" />
-            <MoonIcon className="h-4 w-4 dark:hidden" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            className={`${iconButton} md:hidden`}
-          >
-            {open ? (
-              <CloseIcon className="h-4 w-4" />
-            ) : (
-              <MenuIcon className="h-4 w-4" />
-            )}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-structure text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink/10 active:scale-[0.97] md:hidden"
+        >
+          {open ? (
+            <CloseIcon className="h-4 w-4" />
+          ) : (
+            <MenuIcon className="h-4 w-4" />
+          )}
+        </button>
       </div>
 
       {open && (
         <div
           id="mobile-menu"
-          className="border-t border-line/60 bg-background/95 backdrop-blur-md md:hidden"
+          className="glass-header border-t border-structure md:hidden"
         >
           <nav
-            className="mx-auto flex max-w-5xl flex-col px-3 py-2"
             aria-label="Mobile"
+            className="mx-auto flex max-w-5xl flex-col gap-2 px-6 py-4"
           >
-            {links.map((link) => {
-              const isActive = active === link.id;
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={isActive ? "location" : undefined}
-                  className={`rounded-md px-3 py-2.5 text-sm transition-colors ${
-                    isActive ? activeLink : inactiveLink
-                  }`}
-                >
-                  {link.label}
-                </a>
-              );
-            })}
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                aria-current={
+                  link.href.slice(1) === activeId ? "page" : undefined
+                }
+                className="rounded-lg px-2 py-2 text-[14px] leading-[1.4] font-medium text-ink/80 transition-colors duration-200 hover:bg-ink/10 hover:text-ink"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
         </div>
       )}
