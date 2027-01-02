@@ -30,7 +30,7 @@ export function Research() {
                   {entry.title}
                 </h3>
                 <p className="text-[14px] leading-[1.4] font-semibold tracking-[0.08em] text-ink/80">
-                  {entry.venue}
+                  {entry.year} · {entry.venue}
                 </p>
               </div>
 

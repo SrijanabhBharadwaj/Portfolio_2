@@ -1,50 +1,104 @@
 // data/experience.ts
-// Experience entries shown on the portfolio
+// Professional experience and community service shown in the portfolio
 
 export type ExperienceItem = {
-  id: string;
-  role: string;
-  company: string;
-  period: string;
-  location: string;
-  detail: string;
+  readonly id: string;
+  readonly role: string;
+  readonly organization: string;
+  readonly period: string;
+  readonly location: string;
+  readonly detail?: string;
 };
 
-export const experience: ExperienceItem[] = [
+export type VolunteerItem = ExperienceItem;
+
+export const experience: readonly ExperienceItem[] = [
   {
     id: "littlebox",
     role: "Software Engineer Intern",
-    company: "Littlebox India",
-    period: "2026 — Present",
-    location: "On-site",
+    organization: "Littlebox India",
+    period: "Dec 2026 – Present",
+    location: "Guwahati, Assam, India",
+  },
+  {
+    id: "astu-tp",
+    role: "Training and Placement Student Coordinator",
+    organization: "Assam Science and Technology University (ASTU)",
+    period: "Feb 2026 – Present",
+    location: "Assam, India",
     detail:
-      "Building AI-powered web applications and internal tools, from RAG pipelines to production UIs.",
+      "Coordinate placement drives, corporate outreach, and student welfare initiatives between university administration, recruiters, and students.",
   },
   {
     id: "iit-bhu",
     role: "Research Academic Intern",
-    company: "IIT (BHU), Varanasi",
-    period: "Jun 2026 — Sep 2026",
+    organization: "IIT (Banaras Hindu University), Varanasi",
+    period: "Jun 2026 – Sep 2026",
     location: "Remote",
     detail:
-      "Researched automated Mallampati classification with EfficientNet-B0, clinical metadata fusion, and Grad-CAM explainability.",
+      "Developed an AI-based automated multimodal Mallampati classification system using EfficientNet-B0 embeddings, clinical metadata, and Grad-CAM explainability in a Gradio interface; co-authored research documentation.",
   },
   {
     id: "bserc",
-    role: "Summer Intern",
-    company: "BSERC / Indian Space Lab",
-    period: "May 2026 — Aug 2026",
+    role: "Summer Intern (Space Research)",
+    organization: "Bharat Space Education Research Centre (BSERC) / Indian Space Lab",
+    period: "May 2026 – Aug 2026",
     location: "India",
     detail:
-      "Contributed to space research initiatives and simulation-driven engineering analysis.",
+      "Advanced drone technology, control system engineering, and space/earth sciences.",
   },
   {
-    id: "astu-tp",
-    role: "T&P Coordinator",
-    company: "ASTU",
-    period: "Feb 2026 — Present",
-    location: "Guwahati, Assam",
+    id: "iaeng",
+    role: "Member",
+    organization: "International Association of Engineers (IAENG)",
+    period: "Jul 2025 – Present",
+    location: "Hong Kong SAR (Remote)",
+  },
+  {
+    id: "anukriti",
+    role: "Student Coordinator",
+    organization: "Anukriti ASTU (Arts and Culture Club)",
+    period: "Nov 2024 – Mar 2026",
+    location: "Guwahati, Assam, India (On-site)",
     detail:
-      "Coordinating training and placement activities and liaising between students and recruiters.",
+      "Led cultural programming, event scheduling, and student council initiatives.",
+  },
+  {
+    id: "astu-summer",
+    role: "Summer Intern",
+    organization: "Assam Science and Technology University (ASTU)",
+    period: "Jun 2025 – Aug 2025",
+    location: "Guwahati, Assam, India (Hybrid)",
+    detail:
+      "Analyzed operational bottlenecks and implemented structured workflow solutions.",
+  },
+];
+
+export const volunteering: readonly VolunteerItem[] = [
+  {
+    id: "art-of-giving",
+    role: "District Coordinator",
+    organization: "Art of Giving",
+    period: "May 2026 – Present",
+    location: "India",
+    detail:
+      "District-level outreach, team coordination, and volunteer mobilization.",
+  },
+  {
+    id: "nss",
+    role: "Public Relations & Communications / Volunteer",
+    organization: "NSS, ASTU Incampus Unit",
+    period: "Sep 2024 – Present (PR: Oct 2025 – Present)",
+    location: "Guwahati, Assam, India (On-site)",
+    detail:
+      "Official PR, Twitter communications, stakeholder outreach, and campus welfare drives.",
+  },
+  {
+    id: "pehchaan",
+    role: "Content Writer Intern",
+    organization: "Pehchaan The Street School (Trust)",
+    period: "May 2025 – Sep 2025",
+    location: "Delhi, India (Remote)",
+    detail: "Educational content for underserved communities.",
   },
 ];

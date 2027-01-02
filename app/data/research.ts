@@ -1,6 +1,10 @@
+// data/research.ts
+// Peer-reviewed research shown in the portfolio
+
 export type ResearchPublication = {
   readonly id: string;
   readonly title: string;
+  readonly year: string;
   readonly venue: string;
   readonly summary: string;
   readonly tags: readonly string[];
@@ -9,10 +13,13 @@ export type ResearchPublication = {
 export const research: readonly ResearchPublication[] = [
   {
     id: "cardiac-monitoring",
-    title: "Multimodal Cardiac Health Monitoring",
-    venue: "RIC 2025 · Springer",
+    title:
+      "Multimodal Signal Processing for Automatic Non-Invasive Cardiac Health Care Monitoring",
+    year: "2025",
+    venue:
+      "Research & Industrial Conclave (RIC), IIT Guwahati — Springer Nature, 26",
     summary:
-      "Multimodal cardiac health monitoring research presented at RIC 2025, IIT Guwahati and published with Springer.",
+      "Research presented at the Research & Industrial Conclave (RIC) 2025, IIT Guwahati and published with Springer Nature.",
     tags: ["Multimodal ML"],
   },
 ];

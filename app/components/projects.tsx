@@ -1,4 +1,4 @@
-import { projects } from "@/data/projects";
+import { featuredProjects, moreProjects } from "@/data/projects";
 import ActionButton from "@/components/ActionButton";
 import { ArrowUpRightIcon } from "@/components/icons";
 
@@ -25,7 +25,7 @@ export function Projects() {
         </div>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {projects.map((project) => (
+          {featuredProjects.map((project) => (
             <article
               key={project.id}
               className="flex flex-col gap-4 rounded-2xl border border-structure bg-surface p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-ink/5"
@@ -86,6 +86,78 @@ export function Projects() {
             </article>
           ))}
         </div>
+
+        {moreProjects.length > 0 && (
+          <div className="mt-10">
+            <div className="flex items-center justify-between gap-4 border-t border-structure pt-6">
+              <h3 className="text-[14px] leading-[1.4] font-semibold uppercase tracking-[0.14em] text-ink/80">
+                More Projects
+              </h3>
+            </div>
+
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {moreProjects.map((project) => (
+                <article
+                  key={project.id}
+                  className="flex flex-col gap-3 rounded-2xl border border-structure bg-surface p-5 transition-colors duration-200 hover:bg-ink/5"
+                >
+                  <div className="flex flex-col gap-1">
+                    <h4 className="text-[16px] leading-[1.5] font-semibold tracking-tight text-ink">
+                      {project.title}
+                    </h4>
+                    {project.note && (
+                      <p className="text-[12px] leading-[1.4] font-semibold uppercase tracking-[0.08em] text-ink/80">
+                        {project.note}
+                      </p>
+                    )}
+                  </div>
+
+                  <p className="text-[14px] leading-[1.5] text-ink/80">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-auto flex flex-wrap gap-2 pt-1">
+                    {project.tech.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-lg border border-structure px-2 py-1 text-[12px] leading-[1.4] text-ink/80"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {(project.source || project.live) && (
+                    <div className="flex flex-wrap items-center gap-4 pt-1">
+                      {project.source && (
+                        <a
+                          href={project.source}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[14px] leading-[1.4] font-medium text-ink/80 transition-colors duration-200 hover:text-ink"
+                        >
+                          Source
+                          <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[14px] leading-[1.4] font-medium text-ink/80 transition-colors duration-200 hover:text-ink"
+                        >
+                          Live
+                          <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
