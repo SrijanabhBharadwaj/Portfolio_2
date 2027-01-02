@@ -1,5 +1,5 @@
 // data/skills.ts
-// Categorised technical skills, competencies, and languages for the portfolio
+// Categorised technical skills and competencies for the portfolio
 
 export type StackGroup = {
   readonly label: string;
@@ -82,16 +82,6 @@ export const stackGroups: readonly StackGroup[] = [
       "Volunteer Mobilization",
       "Stakeholder Communication",
       "Technical Documentation",
-    ],
-  },
-  {
-    label: "Languages",
-    items: [
-      "Fluent — English",
-      "Fluent — Hindi",
-      "Fluent — Assamese",
-      "Fluent — Bengali",
-      "Learning — German",
     ],
   },
 ];
